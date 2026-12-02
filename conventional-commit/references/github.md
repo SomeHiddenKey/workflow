@@ -8,7 +8,7 @@ Strong signals:
 - `*.ghe.com`
 - GitHub Enterprise Server on a custom hostname, often with REST API base `/api/v3`
 
-A generic `/{owner}/{repository}` path is not sufficient to distinguish GitHub Enterprise Server from GitLab, Gitea, or Forgejo.
+A generic `/{owner}/{repository}` path is not sufficient to identify a self-hosted GitHub Enterprise Server.
 
 ## Neutral references
 

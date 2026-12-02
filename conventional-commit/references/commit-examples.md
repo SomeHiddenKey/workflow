@@ -677,13 +677,4 @@ fix(search): escape reserved query characters
 Refs: JRA-123
 ```
 
-### Gerrit review
-
-```text
-fix(index): reduce false positives in query expansion
-
-Bug: Issue 24891
-Change-Id: I0123456789abcdef0123456789abcdef01234567
-```
-
 Consult the matching provider file before using a state-changing keyword.

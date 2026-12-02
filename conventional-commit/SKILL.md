@@ -48,15 +48,7 @@ Use exact hostname matches before heuristics.
 |---|---|---|
 | Azure DevOps | `dev.azure.com`, `ssh.dev.azure.com`, `*.visualstudio.com`, path `/_git/` | `references/azure-devops.md` |
 | GitHub | `github.com`, `*.ghe.com`; self-hosted GitHub Enterprise often exposes `/api/v3` | `references/github.md` |
-| GitLab | `gitlab.com`; self-managed URLs often contain `/-/issues/` or `/-/merge_requests/` | `references/gitlab.md` |
-| Gerrit | SSH port `29418`, `/ssh_info`, pushes to `refs/for/<branch>`, often `review.*` or `gerrit.*` | `references/gerrit.md` |
-| Bitbucket Cloud | `bitbucket.org` | `references/bitbucket-cloud.md` |
-| Bitbucket Data Center/Server | Custom host with `/projects/<key>/repos/<repo>` or clone path `/scm/<key>/<repo>.git` | `references/bitbucket-data-center.md` |
-| Gitea | `gitea.com`; self-hosted instances often expose `/api/v1` and Gitea branding | `references/gitea.md` |
-| Forgejo / Codeberg | `codeberg.org`; self-hosted instances expose Forgejo branding and commonly `/api/v1` | `references/forgejo.md` |
-| Phabricator | `secure.phabricator.com`; self-hosted URLs and UI use `T123`, `D123`, Diffusion, Differential, or Maniphest | `references/phabricator.md` |
-
-Self-hosted GitHub, GitLab, Gitea, Forgejo, Bitbucket, Gerrit, and Phabricator may use arbitrary hostnames. Do not infer the provider from a generic `/<owner>/<repo>` path alone. Use repository metadata, API paths, UI clues, configuration, or explicit user context. If still unknown, use only a neutral generic trailer such as `Refs: <ticket-id>`.
+Only Azure DevOps and GitHub are covered. For any other host, or when unsure, use only a neutral generic trailer such as `Refs: <ticket-id>`.
 
 ## Reference intent
 
@@ -88,9 +80,7 @@ Do not assume that `Fixes`, `Closes`, or `Resolves` behaves identically across p
 
 ## Special cases
 
-- Preserve an existing Gerrit `Change-Id:` when amending a commit. Do not invent or manually alter it unless explicitly required.
 - Treat Jira Smart Commit commands as state-changing automation. Use them only when Jira integration is known and the user intends the action.
-- Treat GitLab, Gitea, Forgejo, and Phabricator self-hosted keyword behavior as configurable.
 - Distinguish Azure Repos work-item syntax from GitHub repositories connected to Azure Boards.
 - Repeat a closing directive for each item when provider documentation requires it; do not assume one keyword applies to a comma-separated list.
 
