@@ -25,6 +25,8 @@ Use this role for a request assigned to a Herdr workspace that requires coordina
 
 ## Guardrails
 
+- Present every user approval through a [Plannotator gate](../plannotator.md). Only an `approved` decision counts as the user's approval.
+
 - Delegate all code changes to Implementors; keep Coordinator focused on coordination and user decisions.
 - Follow the user's stated agent-execution preference. When none is stated, choose the method that fits the task.
 - A pane shouldn't be re-assigned a new role; There's is 1 role per pane, which cannot be changed after it is created

@@ -7,7 +7,7 @@ description: Use when user is working with the herdr multiplexer
 
 Use this skill for Herdr controls, role assignment, and the workspace lifecycle. Depending on the role you've been assigned, load the following references:
 - **Intake**: [intake.md](references/roles/intake.md)
-- **Coordinator**: [coordinator.md](references/roles/coordinator.md) & [research approval loop](references/loops/research-approval.md) & [spec self-review loop](references/loops/spec-self-review.md) & [spec user-approval loop](references/loops/spec-user-approval.md) & [implementation self-review loop](references/loops/implementation-self-review.md) & [implementation user-approval loop](references/loops/implementation-user-approval.md)
+- **Coordinator**: [coordinator.md](references/roles/coordinator.md) & [user approvals through Plannotator](references/plannotator.md) & [research approval loop](references/loops/research-approval.md) & [spec self-review loop](references/loops/spec-self-review.md) & [spec user-approval loop](references/loops/spec-user-approval.md) & [implementation self-review loop](references/loops/implementation-self-review.md) & [implementation user-approval loop](references/loops/implementation-user-approval.md)
 - **Researcher**: [researcher.md](references/roles/researcher.md) & [research approval loop](references/loops/research-approval.md) 
 - **Speccer**: [speccer.md](references/roles/speccer.md) & [spec self-review loop](references/loops/spec-self-review.md) & [spec user-approval loop](references/loops/spec-user-approval.md)
 - **Scafolder**: [scafolder.md](references/roles/scafolder.md)
@@ -38,9 +38,9 @@ Loops indicate how to handle certain steps within the lifecycle of implementing 
 | --- | --- | --- | --- |
 | Research approval loop | [research approval loop](references/loops/research-approval.md) | Researcher and Coordinator collaborate to identify affected repositories, impact, risks, and solution options | To be used when starting a new coordinator session |
 | Spec self-review loop | [spec self-review loop](references/loops/spec-self-review.md) | Speccer and Coordinator collaborate to review the produced specifications, plans, and execution breakdowns. | To be used after research |
-| Spec user-approval loop | [spec user-approval loop](references/loops/spec-user-approval.md) | Coordinator prompts user to review the produced specifications, plans, and execution breakdowns. | To be used after spec self-review |
+| Spec user-approval loop | [spec user-approval loop](references/loops/spec-user-approval.md) | Coordinator has the user approve or annotate the produced specifications, plans, and execution breakdowns in Plannotator. | To be used after spec self-review |
 | Implementation self-review loop | [implementation self-review loop](references/loops/implementation-self-review.md) | Implementor and Coordinator collaborate to review the implemented changes. | To be used after implementation of spec |
-| Implementation user-approval loop | [implementation user-approval loop](references/loops/implementation-user-approval.md) | Coordinator prompts user to review the implemented changes. | To be used after implementation self-review |
+| Implementation user-approval loop | [implementation user-approval loop](references/loops/implementation-user-approval.md) | Coordinator has the user approve or annotate each worktree's changes in Plannotator. | To be used after implementation self-review |
 
 ## Workflow example
 
