@@ -55,12 +55,9 @@ The role profiles define responsibilities and handoffs. Each loop reference defi
 
 ## Controls
 
-Depending on which Herdr environment is used, load a different skill:
-- If the following check passes: `test "${HERDR_ENV:-}" = 1`, this means that the user is in a Herdr TUI session and you should use the `herdr-tui` skill
-- If the `$HC_TERMINAL_ID` is set, this means that you are working within the Herdr app and you should use the `herdr-app` skill
+Use the `herdr-tui` skill for all Herdr control. It requires a Herdr TUI session: `test "${HERDR_ENV:-}" = 1`.
 
 ## Communication between agents
 
 Don't rely on reading the terminal output for; Instead, use a shared space where your agents have access have to in order to communicate between them.
-- When creating the communication handoff, use the `writing-for-agents` and `handoff` skill.
 - If you are not a coordinator, your output is not supposed to be read by an user. Print the absolute file path instead for the following agent.

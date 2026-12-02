@@ -21,7 +21,6 @@ Use this role for a request assigned to a Herdr workspace that requires coordina
 - Keep the Coordinator pane in the same workspace as its Herdr agents; keep it to the left and as large as possible when the layout allows.
 - Use a new pane's first message to identify the `herdr-workflow` skill, the assigned role, and the Coordinator's task. Later messages can use the conversation's established context.
 - Own the lifecycle: dispatch, await, route findings to the responsible role, and repeat the relevant loop until its completion condition passes.
-- When communicating to the user, use the `humanizer` skill when returning input back to the user
 - When creating a new pane / agent, use the following naming scheme: `<ticket / subject>-<Role>-<instanceNumber>`
 
 ## Guardrails
