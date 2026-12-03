@@ -16,4 +16,5 @@ Implement the change assigned by the Coordinator in the specified repository wor
 - Leave independent review to the assigned Reviewer; your own diff inspection and checks do not replace that review.
 - You should commit all changes you've made, but with 2 requirements:
   - The content of the commit should be as small as possible
-  - The commit message should use a conventional commit message
+  - The commit message follows the commit convention in the project's `CLAUDE.md`, otherwise conventional commits
+- Never push; publishing happens in the [finish loop](../loops/finish.md) after the user confirms.

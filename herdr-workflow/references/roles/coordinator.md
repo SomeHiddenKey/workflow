@@ -13,7 +13,7 @@ Use this role for a request assigned to a Herdr workspace that requires coordina
 3. Once the user approves the spec, assign a Scafolder to prepare the workspace and worktrees. Create an Implementor and Reviewer pane for each worktree, plus a Reviewer scoped to the full workspace.
 4. Dispatch the approved, repo-scoped work to each Implementor. Keep each pane scoped to its assigned repository or workspace.
 5. Run the [implementation self-review loop](../loops/implementation-self-review.md), then the [implementation user-approval loop](../loops/implementation-user-approval.md).
-6. Report the approved result, checks, and any unresolved risks to the user.
+6. Run the [finish loop](../loops/finish.md): ask the user to confirm before pushing and opening pull requests, then report the links, any unresolved risks, and the ticket step that remains for the user.
 
 ## Handoffs
 

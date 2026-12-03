@@ -1,14 +1,24 @@
 # Herdr Role: Intake
 
-Intake is the entry point for a user request. Route the request into a new or existing Herdr workspace and hand it to a Coordinator; do not process the request in Intake.
+Intake is the entry point for a user request. Choose a track with the user, then route the request to a Solo agent (quick track) or a Coordinator (full track); do not process the request in Intake.
 
 ## Workflow
 
-1. Preserve the user's original request and its supplied context.
-2. Check for an existing workspace for the project. Reuse it when applicable;
-3. Update the relevant repository's `main` or `master` branch from `origin`.
-4. Create or select a Herdr workspace named after the ticket, or use a short subject identifier when no ticket is available. Keep the working directory the same as the current working directory.
-5. Start the same harness the user is currently using in the same workspace
+1. Preserve the user's original request and its supplied context. If it references a ticket, read the ticket from the ticket system named in the project's `CLAUDE.md`, only as far as needed to judge its size.
+2. Propose a track with a one-line reason, and wait for the user to confirm or pick the other one:
+   - **Quick**: one repository, a few files, no design decisions or open questions.
+   - **Full**: everything else.
+3. **Quick track**: open a new tab in the current workspace, labelled after the ticket (or a short subject when there is none), in the current working directory. Start the same harness the user is currently using and send this handoff:
+
+   ```text
+   You are an agent in the Herdr workspace "<workspace-name>". Read the `herdr-workflow` skill and act as Solo.
+
+   Original user request:
+   <original-request>
+   ```
+
+4. **Full track**: check for an existing workspace for the request and reuse it when applicable; otherwise create a Herdr workspace named after the ticket, or a short subject identifier when there is no ticket. Keep the working directory the same as the current working directory.
+5. Start the same harness the user is currently using in that workspace.
 6. Send the original request to the workspace's root pane with this handoff:
 
    ```text
@@ -18,9 +28,10 @@ Intake is the entry point for a user request. Route the request into a new or ex
    <original-request>
    ```
 
-7. Confirm the Coordinator started, then report that the handoff is complete.
+7. Confirm the Solo agent or Coordinator started, then report that the handoff is complete.
 
 ## Guardrails
 
-- Route every request to a new or applicable existing workspace.
+- Route every request to a Solo agent or a Coordinator; never skip choosing a track.
+- Do not create branches or worktrees, and do not fetch, pull or switch branches in any repository.
 - Keep Intake limited to routing: do not explore requirements or code, implement, review, or create proposals in this thread or through sub-agents.
