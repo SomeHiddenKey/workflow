@@ -17,7 +17,7 @@ Intake is the entry point for a user request. Choose a track with the user, then
    <original-request>
    ```
 
-4. **Full track**: check for an existing workspace for the request and reuse it when applicable; otherwise create a Herdr workspace named after the ticket, or a short subject identifier when there is no ticket, with `--env HERDR_PARENT_PANE="$HERDR_PANE_ID"`. Keep the working directory the same as the current working directory.
+4. **Full track**: check for an existing workspace for the request and reuse it when applicable; otherwise create a Herdr workspace labelled `[<parent>] <name>`, with `--env HERDR_PARENT_PANE="$HERDR_PANE_ID"`. `<name>` is the ticket, or a short subject identifier when there is no ticket. `<parent>` is the current workspace's label, or the part in brackets when that label already has one, so a workspace started from `[st] unit-testing-handlers` is `[st] <name>`, never `[[st] …]`. For example, from the workspace `st`: `[st] unit-testing-handlers`. Keep the working directory the same as the current working directory.
 5. Start the same harness the user is currently using in that workspace.
 6. Send the original request to the workspace's root pane with this handoff:
 
