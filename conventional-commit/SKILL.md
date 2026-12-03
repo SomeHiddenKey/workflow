@@ -7,6 +7,8 @@ description: Use when writing or reviewing commit messages in a repo that uses c
 
 Write and review commit messages that follow Conventional Commits 1.0.0. Keep the header focused on the code change and place issue, ticket, work-item, or review metadata after the body.
 
+A project's own commit convention (in the project root's `CLAUDE.md`) takes precedence over this skill. For example, a convention of `<type>(<ticket_id | misc>): <description>` puts the ticket id in the scope; follow it there.
+
 ## Required shape
 
 ```text
@@ -26,7 +28,7 @@ Apply these rules:
 - Use the body for context, rationale, constraints, and important implementation details.
 - Mark a breaking change with `!` in the header or a `BREAKING CHANGE:` footer.
 - Keep commits atomic when possible.
-- Do not use a ticket number as the scope or as a replacement for the code-focused description.
+- Do not use a ticket number as the scope unless the project's convention says so, and never as a replacement for the code-focused description.
 
 ## Provider-aware workflow
 
