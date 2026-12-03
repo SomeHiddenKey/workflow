@@ -8,7 +8,7 @@ Intake is the entry point for a user request. Choose a track with the user, then
 2. Propose a track with a one-line reason, and wait for the user to confirm or pick the other one:
    - **Quick**: one repository, a few files, no design decisions or open questions.
    - **Full**: everything else.
-3. **Quick track**: open a new tab in the current workspace, labelled after the ticket (or a short subject when there is none), in the current working directory. Start the same harness the user is currently using and send this handoff:
+3. **Quick track**: open a new tab in the current workspace, labelled after the ticket (or a short subject when there is none), in the current working directory, with `--env HERDR_PARENT_PANE="$HERDR_PANE_ID"`. Start the same harness the user is currently using and send this handoff:
 
    ```text
    You are an agent in the Herdr workspace "<workspace-name>". Read the `herdr-workflow` skill and act as Solo.
@@ -17,7 +17,7 @@ Intake is the entry point for a user request. Choose a track with the user, then
    <original-request>
    ```
 
-4. **Full track**: check for an existing workspace for the request and reuse it when applicable; otherwise create a Herdr workspace named after the ticket, or a short subject identifier when there is no ticket. Keep the working directory the same as the current working directory.
+4. **Full track**: check for an existing workspace for the request and reuse it when applicable; otherwise create a Herdr workspace named after the ticket, or a short subject identifier when there is no ticket, with `--env HERDR_PARENT_PANE="$HERDR_PANE_ID"`. Keep the working directory the same as the current working directory.
 5. Start the same harness the user is currently using in that workspace.
 6. Send the original request to the workspace's root pane with this handoff:
 

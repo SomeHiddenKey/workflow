@@ -80,6 +80,12 @@ The role profiles define responsibilities and handoffs. Each loop reference defi
 
 Use the `herdr-tui` skill for all Herdr control. It requires a Herdr TUI session: `test "${HERDR_ENV:-}" = 1`.
 
+### Record who started an agent
+
+Every workspace, tab or pane you create to host an agent records its parent: pass `--env HERDR_PARENT_PANE="$HERDR_PANE_ID"` to `herdr workspace create`, `herdr tab create` or `herdr pane split`. Use your own pane ID, not an agent name: names are cleared when an agent exits, pane IDs are never reused.
+
+The `agent-tree` plugin in [plugin/agent-tree](plugin/agent-tree) reads this variable to show the agents as a tree of who started whom, grouped per tab. Open it with `herdr plugin action invoke open --plugin agent-tree`.
+
 ## Communication between agents
 
 Don't rely on reading the terminal output for; Instead, use a shared space where your agents have access have to in order to communicate between them.

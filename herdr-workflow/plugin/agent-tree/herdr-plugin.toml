@@ -1,0 +1,22 @@
+id = "agent-tree"
+name = "Agent Tree"
+version = "0.1.0"
+min_herdr_version = "0.8.0"
+description = "Show Herdr agents as a tree of who started whom, grouped per tab."
+platforms = ["linux", "macos"]
+
+# Parents come from HERDR_PARENT_PANE in each agent pane's environment, which the
+# herdr-workflow skill sets with --env when it creates a pane, tab or workspace.
+
+[[panes]]
+id = "tree"
+title = "Agent Tree"
+placement = "split"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/agent_tree.py\" --watch"]
+
+[[actions]]
+id = "open"
+title = "Agent tree: open"
+description = "Open a live tree of agents by who started them, grouped per tab."
+contexts = ["global"]
+command = ["herdr", "plugin", "pane", "open", "--plugin", "agent-tree", "--entrypoint", "tree", "--placement", "split", "--direction", "right", "--no-focus"]
