@@ -9,7 +9,7 @@ Use this loop after the user's final code approval, in both tracks, to publish t
 
 ## Steps
 
-1. For every approved worktree, prepare: the branch, its commits ahead of the base, the pull request's target branch (from the project's `CLAUDE.md`, otherwise the trunk), its title following the project's conventions, and a short description of what changed and why, with the ticket link.
+1. For every approved worktree, prepare: the branch, its commits ahead of the base, the pull request's target branch (from the branch structure in the project's `CLAUDE.md`, otherwise the trunk), its title following the project's conventions, and a short description of what changed and why, with the ticket link.
 2. Show the user exactly which branches will be pushed and which pull requests will be opened, and ask for confirmation. Do nothing until the user explicitly confirms; apply any adjustments they ask for first.
 3. After confirmation, push each branch with `git push -u origin <branch>`, never to `main` or `master` and never with force. Open each pull request with the hosting provider's skill (`azure-devops-workflows` for Azure DevOps). If no tool can open it, give the user the link to create it.
 4. Report the pull request links. End with what remains for the user: "Still to do: move <ticket> in <ticket system>" plus the ticket link built from the project's `CLAUDE.md`.

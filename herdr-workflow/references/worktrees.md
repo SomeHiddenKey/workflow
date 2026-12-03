@@ -5,12 +5,12 @@ Every code change happens in a Git worktree inside the project folder, never in 
 ## Project root and conventions
 
 - The project root is the folder that contains the project's repositories (`<root>/<repo>`). For a repository, it is the folder above its main checkout.
-- Read `<root>/CLAUDE.md` for the project's branch, commit message, ticket and local-file conventions. If it is missing, ask the user for the conventions you need, and suggest setting them up with the `project-conventions` skill.
+- Read `<root>/CLAUDE.md` for the project's branch structure, branch, commit message, ticket and local-file conventions. If it is missing, ask the user for the conventions you need, and suggest setting them up with the `project-conventions` skill.
 
 ## Creating a worktree
 
 1. Run `git -C <root>/<repo> fetch origin`. Never check out, switch, pull, reset or rebase in the user's checkout at `<root>/<repo>`.
-2. Base the branch on `origin/main`, or `origin/master` if that is the trunk, unless the user named another base.
+2. Base the branch on the branch the project's branch structure names (`origin/<base>`). Without one, use the trunk (`origin/main`, or `origin/master`). A base the user names wins.
 3. Name the branch after the project's branch convention.
 4. The worktree goes in `<root>/.worktrees/<repo>/<branch>`, with every `/` in the branch name replaced by `-`.
 5. Before creating it, make sure the `.worktrees` folder cannot end up in a repository: if `git -C <root> rev-parse --is-inside-work-tree` succeeds, then `git -C <root> check-ignore -q .worktrees/probe` must succeed too. If it does not, stop and ask the user; suggest adding `.worktrees/` to that repository's `.git/info/exclude`. Do not edit a `.gitignore` yourself.

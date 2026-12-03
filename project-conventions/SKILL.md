@@ -31,10 +31,10 @@ Use read-only commands only. Never check out, fetch or change anything in the us
 
 Ask in one batch with the AskUserQuestion tool when available, otherwise as one numbered list. Put the recommended default first; the user can always type something else. AskUserQuestion takes at most 4 questions per call, so ask the rest in a second call right after.
 
-1. Ticket system: Jira, Azure DevOps Boards, GitLab issues, GitHub issues, or none. Then the details it needs: Jira site URL and project key; Azure DevOps organization and project; GitLab or GitHub group/owner and project; and an example ticket id.
-2. Branch convention. Default: `<type>/<ticket_id>-<short_description>`.
-3. Commit convention. Default: `<type>(<ticket_id | misc>): <description>`, with `misc` when there is no ticket.
-4. Pull request target branch. Default: each repository's detected trunk.
+1. Ticket system. Default: Jira. Others: Azure DevOps Boards, GitLab issues, GitHub issues, or none. Then the details it needs: Jira site URL and project key; Azure DevOps organization and project; GitLab or GitHub group/owner and project; and an example ticket id.
+2. Branch structure: which branch new work starts from and which branch pull requests target. Default: feature branches start from the trunk (`main`) and merge back into it through a pull request. Other common shapes: a `develop` integration branch (feature branches from and into `develop`, releases into `main`), or release branches.
+3. Branch convention. Default: `<type>/<ticket_id>-<short_description>`.
+4. Commit convention. Default: `<type>(<ticket_id | misc>): <description>`, with `misc` when there is no ticket.
 5. Which detected local files to copy into new worktrees (multi-select; default none).
 
 `<type>` is a conventional commit type: feat, fix, refactor, chore, docs, test, perf, build, ci, style or revert.
@@ -55,11 +55,11 @@ Ticket system lines to use in the template:
 | GitHub issues | `gh issue view <ticket_id> -R <owner>/<repo>` | `https://github.com/<owner>/<repo>/issues/<ticket_id>` |
 | None | Ask the user | none |
 
-When the ticket system is not known yet, replace the Tickets bullets with these two, and use `ABC-123` as the example id:
+When the Jira site and project key are not known yet, replace the Tickets bullets with these, and use `ABC-123` as the example id:
 
 ```markdown
-- Not set up yet. Run the `project-conventions` skill to set it up.
-- Until then, ask the user for a ticket's details and link. `ABC-123` below is a placeholder id.
+- System: Jira. Site and project key not set yet; run the `project-conventions` skill to set them.
+- Until then, read tickets through the Atlassian MCP (`getJiraIssue`) and ask the user for the ticket link. `ABC-123` below is a placeholder id.
 ```
 
 ### 5. Finish
@@ -78,6 +78,12 @@ Conventions for every repository in this folder and for agent worktrees in `.wor
 - Host: <Azure DevOps `<org>/<project>` | GitHub `<owner>` | GitLab `<group>` | other>
 - Trunk (`origin/HEAD`): `<main>`<, except `<repo>` (`<branch>`), ...>
 - Repositories: `<repo>`, `<repo>`, ...
+
+## Branch structure
+
+- <Feature branches start from the trunk and merge back into it through a pull request. | the project's structure>
+- New branches start from: `origin/<base>` (<each repository's trunk, see Repositories | branch>)
+- Pull requests target: <the same branch | branch>
 
 ## Tickets
 
@@ -101,7 +107,7 @@ Conventions for every repository in this folder and for agent worktrees in `.wor
 
 ## Pull requests
 
-- Target: <each repository's trunk (see Repositories) | branch>, unless the user names another base.
+- Target: see Branch structure, unless the user names another base.
 - Title: same format as a commit message. Put the ticket link in the description.
 
 ## Worktrees
